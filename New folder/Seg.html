@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seg.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<div style="text-align: justify">
+<h1 id="construção-de-sistemas-operacionais">Construção de Sistemas Operacionais</h1>
+<p>Prof. Angelo Elias Dal Zotto <br>
+Escola Politécnica <br>
+PUCRS <br></p>
+<h2 id="laboratório-32----segmentos-de-processos">Laboratório 3.2 -- Segmentos de processos</h2>
+<h3 id="objetivo">Objetivo</h3>
+<p>Neste tutorial, iremos estudar como os segmentos de um processo estão organizados na memória, no Linux.</p>
+<h3 id="introdução">Introdução</h3>
+<p>Tradicionalmente, processos Unix são divididos em segmentos (não confunda com a técnica de <em>segmentação de memória</em>).
+A divisão em segmentos é feita do ponto de vista de processos, onde estes são mapeados em um espaço de endereçamento linear e este espaço para páginas de memória, de acordo com a técnica de <strong>paginação</strong>.
+Os principais segmentos são:</p>
+<ul>
+<li><em>Text / Código</em>: Instruções do programa;</li>
+<li><em>Data / Dados</em>: Variáveis globais e estruturas de dados inicializadas;</li>
+<li><em>BSS (block started by symbol)</em>: Variáveis globais e estruturas de dados não inicializadas;</li>
+<li><em>Stack / Pilha</em>: Variáveis locais.</li>
+</ul>
+<p>No Linux, um processo pode executar em dois modos: <em>user mode</em> e <em>kernel mode</em>.
+Um processo, geralmente, executa em <em>user mode</em>, mas pode trocar para o modo kernel para fazer uma chamada de sistema.
+Contudo, quando um processo faz uma chamada de sistema, o kernel toma o controle e executa o serviço requisitado pelo processo.
+Assim, dizemos que o processo esta rodando em <em>kernel mode</em> durante este tempo.
+Quando um processo executa em <em>user mode</em>, dizemos que ele esta em &quot;userland&quot; e quando ele executa em <em>kernel mode</em>, dizemos que ele esta em &quot;kernel space&quot;.</p>
+<p>Primeiramente, iremos estudar como os segmentos são tratados por um programa em <em>userland</em>.
+Depois iremos examinar as struturas de dados do kernel para confirmar nossas descobertas.</p>
+<h3 id="segmentos-em-um-processo----identificando-por-meio-de-variáveis">Segmentos em um processo -- identificando por meio de variáveis</h3>
+<p>Usaremos ponteiros para determinar, aproximadamente, o endereço de cada segmento do processo.
+Como vimos, o segmento de código consiste nas instruções do programa.
+Assim, o endereço de uma função pode nos dar uma ideia de onde o segmento está.</p>
+<p>O segmento de dados consiste das variáveis globais inicializadas em um programa.
+Para obter o endereço do segmento de dados, iremos declarar uma variável global, inicializá-la, e então imprimir o seu endereço.
+Usaremos a mesma técnica com o BSS, iremos declarar uma variável global não inicializada.
+Observando o endereço destas variáveis, teremos uma ideia do endereço de seus segmentos. Por fim, as iremos obter o endereço da stack usando uma variável local.
+Usaremos um programa C para obter os endereços aproximados dos segmentos, conforme a técnica explicada acima.
+Crie a pasta <code>apps/segments</code> :</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">mkdir</span> -p apps/segments
+</div></code></pre>
+<p>Nessa pasta, crie o arquivo <code>address.c</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+
+<span class="hljs-type">int</span> init_data = <span class="hljs-number">30</span>;
+<span class="hljs-type">int</span> noinit_data;
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">prints</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>{
+	<span class="hljs-type">int</span> local_data = <span class="hljs-number">1</span>;
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\nPid of the process is = %d&quot;</span>, getpid());
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\nAddresses which fall into:&quot;</span>);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 1) Code  segment = %p&quot;</span>, prints);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 2) Data  segment = %p&quot;</span>, &amp;init_data);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 3) BSS   segment = %p&quot;</span>, &amp;noinit_data);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 4) Stack segment = %p\n&quot;</span>, &amp;local_data);
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{
+	prints();
+
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<p>Configure o <code>pre-build.sh</code> para compilar o programa:</p>
+<pre class="hljs"><code><div>...
+<span class="hljs-variable">$BASE_DIR</span>/../output/host/bin/i686-linux-gcc <span class="hljs-variable">$BASE_DIR</span>/../apps/segments/address.c -o <span class="hljs-variable">$BASE_DIR</span>/target/usr/bin/segments-address
+</div></code></pre>
+<p>Execute <code>make</code> na raiz do buildroot e lance o QEMU.
+Execute o programa acima:</p>
+<pre class="hljs"><code><div>Pid of the process is = 106
+Addresses which fall into:
+ 1) Code  segment = 0x4d31a9
+ 2) Data  segment = 0x4d6008
+ 3) BSS   segment = 0x4d6010
+ 4) Stack segment = 0xbfef8008
+</div></code></pre>
+<h3 id="segmentos-em-um-processo----identificando-por-meio-de-símbolos-do-linker">Segmentos em um processo -- identificando por meio de símbolos do linker</h3>
+<p>Outra forma de obter os endereços é através do <em>linker script</em>.
+Para obter o <em>linker script</em> sendo usado pelo compilador, execute o comando abaixo na raiz do buildroot:</p>
+<pre class="hljs"><code><div>output/host/bin/i686-linux-gcc -Wl,--verbose
+</div></code></pre>
+<pre class="hljs"><code><div>==================================================
+/* Script for -pie -z combreloc -z separate-code */
+/* Copyright (C) 2014-2024 Free Software Foundation, Inc.
+   Copying and distribution of this script, with or without modification,
+   are permitted in any medium without royalty provided the copyright
+   notice and this notice are preserved.  */
+OUTPUT_FORMAT(&quot;elf32-i386&quot;, &quot;elf32-i386&quot;,
+              &quot;elf32-i386&quot;)
+OUTPUT_ARCH(i386)
+ENTRY(_start)
+SEARCH_DIR(&quot;=.../output/host/i686-buildroot-linux-gnu/lib32&quot;); SEARCH_DIR(&quot;=/usr/local/lib32&quot;); SEARCH_DIR(&quot;=/lib32&quot;); SEARCH_DIR(;
+SECTIONS
+{
+  PROVIDE (__executable_start = SEGMENT_START(&quot;text-segment&quot;, 0)); . = SEGMENT_START(&quot;text-segment&quot;, 0) + SIZEOF_HEADERS;
+  .interp         : { *(.interp) }
+  .note.gnu.build-id  : { *(.note.gnu.build-id) }
+  .hash           : { *(.hash) }
+  .gnu.hash       : { *(.gnu.hash) }
+  .dynsym         : { *(.dynsym) }
+  .dynstr         : { *(.dynstr) }
+  .gnu.version    : { *(.gnu.version) }
+  .gnu.version_d  : { *(.gnu.version_d) }
+  .gnu.version_r  : { *(.gnu.version_r) }
+  .rel.dyn        :
+    {
+      *(.rel.init)
+      *(.rel.text .rel.text.* .rel.gnu.linkonce.t.*)
+      *(.rel.fini)
+      *(.rel.rodata .rel.rodata.* .rel.gnu.linkonce.r.*)
+      *(.rel.data.rel.ro .rel.data.rel.ro.* .rel.gnu.linkonce.d.rel.ro.*)
+      *(.rel.data .rel.data.* .rel.gnu.linkonce.d.*)
+      *(.rel.tdata .rel.tdata.* .rel.gnu.linkonce.td.*)
+      *(.rel.tbss .rel.tbss.* .rel.gnu.linkonce.tb.*)
+      *(.rel.ctors)
+      *(.rel.dtors)
+      *(.rel.got)
+      *(.rel.bss .rel.bss.* .rel.gnu.linkonce.b.*)
+      *(.rel.ifunc)
+    }
+  .rel.plt        :
+    {
+      *(.rel.plt)
+      *(.rel.iplt)
+    }
+  .relr.dyn : { *(.relr.dyn) }
+  . = ALIGN(CONSTANT (MAXPAGESIZE));
+  .init           :
+  {
+    KEEP (*(SORT_NONE(.init)))
+  }
+  .plt            : { *(.plt) *(.iplt) }
+.plt.got        : { *(.plt.got) }
+.plt.sec        : { *(.plt.sec) }
+  .text           :
+  {
+    *(.text.unlikely .text.*_unlikely .text.unlikely.*)
+    *(.text.exit .text.exit.*)
+    *(.text.startup .text.startup.*)
+    *(.text.hot .text.hot.*)
+    *(SORT(.text.sorted.*))
+    *(.text .stub .text.* .gnu.linkonce.t.*)
+    /* .gnu.warning sections are handled specially by elf.em.  */
+    *(.gnu.warning)
+  }
+  .fini           :
+  {
+    KEEP (*(SORT_NONE(.fini)))
+  }
+  PROVIDE (__etext = .);
+  PROVIDE (_etext = .);
+  PROVIDE (etext = .);
+  . = ALIGN(CONSTANT (MAXPAGESIZE));
+  /* Adjust the address for the rodata segment.  We want to adjust up to
+     the same address within the page on the next page up.  */
+  . = SEGMENT_START(&quot;rodata-segment&quot;, ALIGN(CONSTANT (MAXPAGESIZE)) + (. &amp; (CONSTANT (MAXPAGESIZE) - 1)));
+  .rodata         : { *(.rodata .rodata.* .gnu.linkonce.r.*) }
+  .rodata1        : { *(.rodata1) }
+  .eh_frame_hdr   : { *(.eh_frame_hdr) *(.eh_frame_entry .eh_frame_entry.*) }
+  .eh_frame       : ONLY_IF_RO { KEEP (*(.eh_frame)) *(.eh_frame.*) }
+  .sframe         : ONLY_IF_RO { *(.sframe) *(.sframe.*) }
+  .gcc_except_table   : ONLY_IF_RO { *(.gcc_except_table .gcc_except_table.*) }
+  .gnu_extab   : ONLY_IF_RO { *(.gnu_extab*) }
+  /* These sections are generated by the Sun/Oracle C++ compiler.  */
+  .exception_ranges   : ONLY_IF_RO { *(.exception_ranges*) }
+  /* Adjust the address for the data segment.  We want to adjust up to
+     the same address within the page on the next page up.  */
+  . = DATA_SEGMENT_ALIGN (CONSTANT (MAXPAGESIZE), CONSTANT (COMMONPAGESIZE));
+  /* Exception handling  */
+  .eh_frame       : ONLY_IF_RW { KEEP (*(.eh_frame)) *(.eh_frame.*) }
+  .sframe         : ONLY_IF_RW { *(.sframe) *(.sframe.*) }
+  .gnu_extab      : ONLY_IF_RW { *(.gnu_extab) }
+  .gcc_except_table   : ONLY_IF_RW { *(.gcc_except_table .gcc_except_table.*) }
+  .exception_ranges   : ONLY_IF_RW { *(.exception_ranges*) }
+  /* Thread Local Storage sections  */
+  .tdata          :
+   {
+     PROVIDE_HIDDEN (__tdata_start = .);
+     *(.tdata .tdata.* .gnu.linkonce.td.*)
+   }
+  .tbss           : { *(.tbss .tbss.* .gnu.linkonce.tb.*) *(.tcommon) }
+  .preinit_array    :
+  {
+    PROVIDE_HIDDEN (__preinit_array_start = .);
+    KEEP (*(.preinit_array))
+    PROVIDE_HIDDEN (__preinit_array_end = .);
+  }
+  .init_array    :
+  {
+    PROVIDE_HIDDEN (__init_array_start = .);
+    KEEP (*(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*)))
+    KEEP (*(.init_array EXCLUDE_FILE (*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o ) .ctors))
+    PROVIDE_HIDDEN (__init_array_end = .);
+  }
+  .fini_array    :
+  {
+    PROVIDE_HIDDEN (__fini_array_start = .);
+    KEEP (*(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*)))
+    KEEP (*(.fini_array EXCLUDE_FILE (*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o ) .dtors))
+    PROVIDE_HIDDEN (__fini_array_end = .);
+  }
+  .ctors          :
+  {
+    /* gcc uses crtbegin.o to find the start of
+       the constructors, so we make sure it is
+       first.  Because this is a wildcard, it
+       doesn't matter if the user does not
+       actually link against crtbegin.o; the
+       linker won't look for a file to match a
+       wildcard.  The wildcard also means that it
+       doesn't matter which directory crtbegin.o
+       is in.  */
+    KEEP (*crtbegin.o(.ctors))
+    KEEP (*crtbegin?.o(.ctors))
+    /* We don't want to include the .ctor section from
+       the crtend.o file until after the sorted ctors.
+       The .ctor section from the crtend file contains the
+       end of ctors marker and it must be last */
+    KEEP (*(EXCLUDE_FILE (*crtend.o *crtend?.o ) .ctors))
+    KEEP (*(SORT(.ctors.*)))
+    KEEP (*(.ctors))
+  }
+  .dtors          :
+  {
+    KEEP (*crtbegin.o(.dtors))
+    KEEP (*crtbegin?.o(.dtors))
+    KEEP (*(EXCLUDE_FILE (*crtend.o *crtend?.o ) .dtors))
+    KEEP (*(SORT(.dtors.*)))
+    KEEP (*(.dtors))
+  }
+  .jcr            : { KEEP (*(.jcr)) }
+  .data.rel.ro : { *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*) *(.data.rel.ro .data.rel.ro.* .gnu.linkonce.d.rel.ro.*) }
+  .dynamic        : { *(.dynamic) }
+  .got            : { *(.got) *(.igot) }
+  . = DATA_SEGMENT_RELRO_END (SIZEOF (.got.plt) &gt;= 12 ? 12 : 0, .);
+  .got.plt        : { *(.got.plt) *(.igot.plt) }
+  .data           :
+  {
+    *(.data .data.* .gnu.linkonce.d.*)
+    SORT(CONSTRUCTORS)
+  }
+  .data1          : { *(.data1) }
+  _edata = .; PROVIDE (edata = .);
+  . = ALIGN(ALIGNOF(NEXT_SECTION));
+  __bss_start = .;
+  .bss            :
+  {
+   *(.dynbss)
+   *(.bss .bss.* .gnu.linkonce.b.*)
+   *(COMMON)
+   /* Align here to ensure that the .bss section occupies space up to
+      _end.  Align after .bss to ensure correct alignment even if the
+      .bss section disappears because there are no input sections.
+      FIXME: Why do we need it? When there is no .bss section, we do not
+      pad the .data section.  */
+   . = ALIGN(. != 0 ? 32 / 8 : 1);
+  }
+  . = ALIGN(32 / 8);
+  . = SEGMENT_START(&quot;ldata-segment&quot;, .);
+  . = ALIGN(32 / 8);
+  _end = .; PROVIDE (end = .);
+  . = DATA_SEGMENT_END (.);
+  /* Stabs debugging sections.  */
+  .stab          0 : { *(.stab) }
+  .stabstr       0 : { *(.stabstr) }
+  .stab.excl     0 : { *(.stab.excl) }
+  .stab.exclstr  0 : { *(.stab.exclstr) }
+  .stab.index    0 : { *(.stab.index) }
+  .stab.indexstr 0 : { *(.stab.indexstr) }
+  .comment 0 (INFO) : { *(.comment); LINKER_VERSION; }
+  .gnu.build.attributes : { *(.gnu.build.attributes .gnu.build.attributes.*) }
+  /* DWARF debug sections.
+     Symbols in the DWARF debugging sections are relative to the beginning
+     of the section so we begin them at 0.  */
+  /* DWARF 1.  */
+  .debug          0 : { *(.debug) }
+  .line           0 : { *(.line) }
+  /* GNU DWARF 1 extensions.  */
+  .debug_srcinfo  0 : { *(.debug_srcinfo) }
+  .debug_sfnames  0 : { *(.debug_sfnames) }
+  /* DWARF 1.1 and DWARF 2.  */
+  .debug_aranges  0 : { *(.debug_aranges) }
+  .debug_pubnames 0 : { *(.debug_pubnames) }
+  /* DWARF 2.  */
+  .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
+  .debug_abbrev   0 : { *(.debug_abbrev) }
+  .debug_line     0 : { *(.debug_line .debug_line.* .debug_line_end) }
+  .debug_frame    0 : { *(.debug_frame) }
+  .debug_str      0 : { *(.debug_str) }
+  .debug_loc      0 : { *(.debug_loc) }
+  .debug_macinfo  0 : { *(.debug_macinfo) }
+  /* SGI/MIPS DWARF 2 extensions.  */
+  .debug_weaknames 0 : { *(.debug_weaknames) }
+  .debug_funcnames 0 : { *(.debug_funcnames) }
+  .debug_typenames 0 : { *(.debug_typenames) }
+  .debug_varnames  0 : { *(.debug_varnames) }
+  /* DWARF 3.  */
+  .debug_pubtypes 0 : { *(.debug_pubtypes) }
+  .debug_ranges   0 : { *(.debug_ranges) }
+  /* DWARF 5.  */
+  .debug_addr     0 : { *(.debug_addr) }
+  .debug_line_str 0 : { *(.debug_line_str) }
+  .debug_loclists 0 : { *(.debug_loclists) }
+  .debug_macro    0 : { *(.debug_macro) }
+  .debug_names    0 : { *(.debug_names) }
+  .debug_rnglists 0 : { *(.debug_rnglists) }
+  .debug_str_offsets 0 : { *(.debug_str_offsets) }
+  .debug_sup      0 : { *(.debug_sup) }
+  .gnu.attributes 0 : { KEEP (*(.gnu.attributes)) }
+  /DISCARD/ : { *(.note.GNU-stack) *(.gnu_debuglink) *(.gnu.lto_*) }
+}
+</div></code></pre>
+<p>No linker script acima podemos ver alguns símbolos interessantes:</p>
+<ul>
+<li><em>__executable_start</em>: início do executável. Logo após header vem a seção de texto.</li>
+<li><em>etext</em> (<em>_etext</em> e <em>__etext</em>): fim do segmento de texto (e início do segmento de somente-leitura);</li>
+<li><em>_edata</em>: fim do segmento de dados estáticos;</li>
+<li><em>__bss_start</em> e <em>_end</em>: início e fim do segmento de BSS.</li>
+</ul>
+<p>Na pasta <code>apps/segments</code>, crie um novo arquivo <code>symbols.c</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+
+<span class="hljs-type">int</span> init_data = <span class="hljs-number">30</span>;
+<span class="hljs-type">int</span> noinit_data;
+
+<span class="hljs-keyword">extern</span> <span class="hljs-type">char</span> __executable_start;
+<span class="hljs-keyword">extern</span> <span class="hljs-type">char</span> __etext;
+<span class="hljs-keyword">extern</span> <span class="hljs-type">char</span> _edata;
+<span class="hljs-keyword">extern</span> <span class="hljs-type">char</span> __bss_start;
+<span class="hljs-keyword">extern</span> <span class="hljs-type">char</span> _end;
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">prints</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>{
+	<span class="hljs-type">int</span> local_data = <span class="hljs-number">1</span>;
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\nPid of the process is = %d&quot;</span>, getpid());
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\nAddresses which fall into:&quot;</span>);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 1) __executable_start   = %p&quot;</span>, &amp;__executable_start);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 2) This function        = %p&quot;</span>,               prints);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 3) __etext              = %p&quot;</span>,            &amp;__etext);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 4) init_data variable   = %p&quot;</span>,          &amp;init_data);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 5) _edata               = %p&quot;</span>,             &amp;_edata);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 6) __bss_start          = %p&quot;</span>,        &amp;__bss_start);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 7) noinit_data variable = %p&quot;</span>,        &amp;noinit_data);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 8) _end                 = %p&quot;</span>,               &amp;_end);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n 9) local_data variable  = %p\n&quot;</span>,       &amp;local_data);
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{
+	prints();
+
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<p>Configure o <code>pre-build.sh</code> para compilar o programa:</p>
+<pre class="hljs"><code><div>...
+<span class="hljs-variable">$BASE_DIR</span>/../output/host/bin/i686-linux-gcc <span class="hljs-variable">$BASE_DIR</span>/../apps/segments/symbols.c -o <span class="hljs-variable">$BASE_DIR</span>/target/usr/bin/segments-symbols
+</div></code></pre>
+<p>Execute <code>make</code> na raiz do buildroot e lance o QEMU.
+Execute o programa acima:</p>
+<pre class="hljs"><code><div>Pid of the process is = 106
+Addresses which fall into:
+ 1) __executable_start   = 0x4b2000
+ 2) This function        = 0x4b31a9
+ 3) __etext              = 0x4b3338
+ 4) init_data variable   = 0x4b6008
+ 5) _edata               = 0x4b600c
+ 6) __bss_start          = 0x4b600c
+ 7) noinit_data variable = 0x4b6010
+ 8) _end                 = 0x4b6014
+ 9) local_data variable  = 0xbfd222e8
+</div></code></pre>
+<h3 id="inicialização-de-um-programa-de-usuário-no-kernel">Inicialização de um programa de usuário no kernel</h3>
+<p>Quando um programa de usuário é executado (como o programa acima), o que acontece é que o shell irá realizar um <code>fork()</code> seguido de um <code>exec()</code>.
+A chamada de sistema <code>exec()</code> irá verificar o formato do binário e chamar o tratador correspondente.
+Por exemplo, se um binário ELF é carregado, a função irá chamar <code>load_elf_binary()</code> implementada em <a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/fs/binfmt_elf.c?h=v6.12.27#n819"><code>fs/binfmt_elf.c</code></a>.
+Essa função irá inicializar as estruturas de dados do kernel necessárias para execução do processo.</p>
+<p>No Linux kernel, cada processo tem uma <code>struct task_struct</code> associada (veja a definição em <a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/linux/sched.h?h=v6.12.27#n785"><code>include/linux/sched.h</code></a>).
+Abaixo, a <code>struct task_struct</code> com campos relevantes para gerência de memória.</p>
+<pre class="hljs"><code><div><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">task_struct</span> {</span>
+    ...
+    ...
+    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">mm_struct</span> *<span class="hljs-title">mm</span>;</span>
+	<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">mm_struct</span> *<span class="hljs-title">active_mm</span>;</span>
+    ...
+    <span class="hljs-type">pid_t</span>  pid;
+    ...
+    <span class="hljs-type">char</span>   comm[TASK_COMM_LEN];
+};
+</div></code></pre>
+<p>Exitem três estruturas de dados relevantes para nosso estudo:</p>
+<ul>
+<li>o pid;</li>
+<li>comm (nome do processo);</li>
+<li>struct mm_struct: Estrutura chave para todas as atividades relacionadas a gerência de memória do processo. Definida em <a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/linux/mm_types.h?h=v6.12.27#n820"><code>include/linux/mm_types.h</code></a>.</li>
+</ul>
+<p>Veja os campos relevantes da <code>struct mm_struct</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">mm_struct</span> {</span>
+	<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">maple_tree</span> <span class="hljs-title">mm_mt</span>;</span>
+	...
+	...
+	<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> start_code, end_code, start_data, end_data;
+	<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> start_brk, brk, start_stack;
+	...
+	...
+};
+</div></code></pre>
+<p>O membro mais relevante é <em>mm_mt</em>.
+Ele contém uma <em>Maple Tree</em> com todas as VMAs (<em>Virtual Memory Areas</em>) relacionadas a este processo.
+Como o uso completo do espaço de endereçamento virtual é raro, as regiões mapeadas são chamadas de VMAs.
+Assim, cada VMA contém informação sobre uma região específica.
+As VMAs são armazenadas em <code>struct vm_area_struct</code>, definida em <a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/linux/mm_types.h?h=v6.12.27#n697"><code>include/linux/mm_types.h</code></a>.
+Abaixo, veja os campos relevantes:</p>
+<pre class="hljs"><code><div><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">vm_area_struct</span> {</span>
+	<span class="hljs-class"><span class="hljs-keyword">union</span> {</span>
+		<span class="hljs-class"><span class="hljs-keyword">struct</span> {</span>
+			<span class="hljs-comment">/* VMA covers [vm_start; vm_end) addresses within mm */</span>
+			<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> vm_start;
+			<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> vm_end;
+		};
+        ...
+	};
+	...
+};
+</div></code></pre>
+<p>O kernel mantém controle sobre todos os segmentos alocados por um processo através das estruturas estudas anteriormente.
+Para cada segmento, o kernel aloca VMA, mantendo controle dos segmentos através da <code>struct mm_struct</code>.</p>
+<p>O kernel mantém duas variáveis (início e fim) para os segmentos de dados e código (veja a <code>struct mm_struct</code>).
+Para a pilha é guardado apenas o ponteiro de início (<code>start_stack</code>).
+Não existem variáveis especiais para controle do BSS, ele é gerenciado apenas pelo VMA.</p>
+<h3 id="lendo-os-segmentos-de-um-processo-em-tempo-de-execução">Lendo os segmentos de um processo em tempo de execução</h3>
+<p>Agora iremos implementar um módulo de kernel para leitura dos segmentos de um processo.
+Crie a pasta <code>segments</code> em <code>modules</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">mkdir</span> -p modules/segments
+</div></code></pre>
+<p>Nessa pasta, crie o arquivo <code>segments.c</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/init.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/kernel.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/module.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/sched.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/mm.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/miscdevice.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/fs.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/uaccess.h&gt;</span></span>
+
+<span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">print_mem</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> task_struct *task)</span>{
+	<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">mm_struct</span> *<span class="hljs-title">mm</span>;</span>
+	<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">vm_area_struct</span> *<span class="hljs-title">vma</span>;</span>
+	VMA_ITERATOR(vmi, task-&gt;mm, <span class="hljs-number">0</span>);
+	<span class="hljs-type">int</span> count = <span class="hljs-number">0</span>;
+	mm = task-&gt;mm;
+
+	printk(<span class="hljs-string">&quot;\nA struct mm_struct tem %d VMAs.\n&quot;</span>, mm-&gt;map_count);
+
+	for_each_vma(vmi, vma) {
+		printk(<span class="hljs-string">&quot;%d)   Inicio em 0x%lx, Termina em 0x%lx\n&quot;</span>, ++count,
+		    vma-&gt;vm_start, vma-&gt;vm_end);
+	}
+
+	printk(<span class="hljs-string">&quot;Segmento de Codigo start = 0x%lx, end = 0x%lx\n&quot;</span>
+		<span class="hljs-string">&quot;Segmento de Dados  start = 0x%lx, end = 0x%lx\n&quot;</span>
+		<span class="hljs-string">&quot;Segmento de Pilha  start = 0x%lx\n&quot;</span>,
+		mm-&gt;start_code, mm-&gt;end_code,
+		mm-&gt;start_data, mm-&gt;end_data,
+		mm-&gt;start_stack);
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">ssize_t</span> <span class="hljs-title function_">segments_write</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> file *file, <span class="hljs-type">const</span> <span class="hljs-type">char</span> __user *buf,
+                              <span class="hljs-type">size_t</span> count, <span class="hljs-type">loff_t</span> *ppos)</span>{
+	<span class="hljs-type">char</span> kbuf[<span class="hljs-number">16</span>];
+	<span class="hljs-type">int</span> pid;
+	<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">pid</span> *<span class="hljs-title">pid_struct</span>;</span>
+	<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">task_struct</span> *<span class="hljs-title">task</span>;</span>
+
+	<span class="hljs-keyword">if</span> (count &gt;= <span class="hljs-keyword">sizeof</span>(kbuf))
+		<span class="hljs-keyword">return</span> -EINVAL;
+
+	<span class="hljs-keyword">if</span> (copy_from_user(kbuf, buf, count))
+		<span class="hljs-keyword">return</span> -EFAULT;
+
+	kbuf[count] = <span class="hljs-string">&#x27;\0&#x27;</span>;
+
+	<span class="hljs-keyword">if</span> (kstrtoint(strstrip(kbuf), <span class="hljs-number">10</span>, &amp;pid))
+		<span class="hljs-keyword">return</span> -EINVAL;
+
+	pid_struct = find_get_pid(pid);
+	<span class="hljs-keyword">if</span> (!pid_struct)
+		<span class="hljs-keyword">return</span> -ESRCH;
+
+	task = get_pid_task(pid_struct, PIDTYPE_PID);
+	put_pid(pid_struct);
+	<span class="hljs-keyword">if</span> (!task)
+		<span class="hljs-keyword">return</span> -ESRCH;
+
+	printk(<span class="hljs-string">&quot;Processo: %s[%d]\n&quot;</span>, task-&gt;comm, task-&gt;pid);
+	print_mem(task);
+	put_task_struct(task);
+
+	<span class="hljs-keyword">return</span> count;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">file_operations</span> <span class="hljs-title">segments_fops</span> =</span> {
+	.write = segments_write,
+};
+
+<span class="hljs-type">static</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">miscdevice</span> <span class="hljs-title">segments_dev</span> =</span> {
+	.minor = MISC_DYNAMIC_MINOR,
+	.name  = <span class="hljs-string">&quot;segments&quot;</span>,
+	.fops  = &amp;segments_fops,
+};
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">segments_load</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>{
+	<span class="hljs-keyword">return</span> misc_register(&amp;segments_dev);
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">segments_unload</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>{
+	misc_deregister(&amp;segments_dev);
+}
+
+module_init(segments_load);
+module_exit(segments_unload);
+
+MODULE_AUTHOR(<span class="hljs-string">&quot;Estudante&quot;</span>);
+MODULE_DESCRIPTION(<span class="hljs-string">&quot;Imprime os segmentos de memória de um processo via /dev/segments.&quot;</span>);
+MODULE_LICENSE(<span class="hljs-string">&quot;GPL&quot;</span>);
+</div></code></pre>
+<p>O módulo registra o dispositivo <code>/dev/segments</code> através da API de <strong>misc device</strong> (dispositivo miscelânea): uma abstração do kernel para dispositivos de caractere simples que não se encaixam em nenhuma categoria específica.
+Em vez de alocar um número major exclusivo, todos os misc devices compartilham o major number <code>10</code> e recebem um minor number dinâmico.
+A API se resume a preencher uma <code>struct miscdevice</code> com nome e <code>file_operations</code> e chamar <code>misc_register</code>, que cria a entrada em <code>/dev</code> automaticamente.
+Nesse módulo, ao escrever um PID em <code>/dev/segments</code>, os segmentos do processo correspondente são impressos no log do kernel.</p>
+<p>Copie o <code>Makefile</code> criado para algum outro módulo de outros laboratórios, e modifique o obj-m para <code>segments.o</code>.
+Adicione a seguinte linha no <code>pre-build.sh</code> para automatizar a compilação.</p>
+<pre class="hljs"><code><div>...
+make -C <span class="hljs-variable">$BASE_DIR</span>/../modules/segments
+</div></code></pre>
+<p>Compile a imagem novamente com <code>make</code> na raiz do buildroot e lance o QEMU.
+Para testar, vamos usar de exemplo o processo do <em>shell</em>.
+Busque o PID do processo:</p>
+<pre class="hljs"><code><div>ps | grep sh
+</div></code></pre>
+<pre class="hljs"><code><div>  102 ttyS0    00:00:00 sh
+</div></code></pre>
+<p>O comando acima retornou o PID 102.
+Vamos usá-lo para teste.
+Carregue o módulo segments:</p>
+<pre class="hljs"><code><div>modprobe segments
+</div></code></pre>
+<p>Escreva o PID do <em>shell</em>:</p>
+<pre class="hljs"><code><div>echo 102 &gt; /dev/segments
+</div></code></pre>
+<p>Verifique a saída nos logs do kernel usando <code>dmesg</code>:</p>
+<pre class="hljs"><code><div>Processo: sh[102]
+
+A struct mm_struct tem 26 VMAs.
+1)   Inicio em 0x43d000, Termina em 0x443000
+2)   Inicio em 0x443000, Termina em 0x4ce000
+3)   Inicio em 0x4ce000, Termina em 0x4f6000
+4)   Inicio em 0x4f6000, Termina em 0x4f8000
+5)   Inicio em 0x4f8000, Termina em 0x4f9000
+6)   Inicio em 0x4f9000, Termina em 0x51a000
+7)   Inicio em 0xb7d70000, Termina em 0xb7d93000
+8)   Inicio em 0xb7d93000, Termina em 0xb7f01000
+9)   Inicio em 0xb7f01000, Termina em 0xb7f87000
+10)   Inicio em 0xb7f87000, Termina em 0xb7f89000
+11)   Inicio em 0xb7f89000, Termina em 0xb7f8a000
+12)   Inicio em 0xb7f8a000, Termina em 0xb7f94000
+13)   Inicio em 0xb7f94000, Termina em 0xb7f96000
+14)   Inicio em 0xb7f96000, Termina em 0xb7f9e000
+15)   Inicio em 0xb7f9e000, Termina em 0xb7fa2000
+16)   Inicio em 0xb7fa2000, Termina em 0xb7fa3000
+17)   Inicio em 0xb7fa3000, Termina em 0xb7fa4000
+18)   Inicio em 0xb7fa4000, Termina em 0xb7fa8000
+19)   Inicio em 0xb7fa8000, Termina em 0xb7fac000
+20)   Inicio em 0xb7fac000, Termina em 0xb7fae000
+21)   Inicio em 0xb7fae000, Termina em 0xb7faf000
+22)   Inicio em 0xb7faf000, Termina em 0xb7fd3000
+23)   Inicio em 0xb7fd3000, Termina em 0xb7fe2000
+24)   Inicio em 0xb7fe2000, Termina em 0xb7fe4000
+25)   Inicio em 0xb7fe4000, Termina em 0xb7fe5000
+26)   Inicio em 0xbff60000, Termina em 0xbff81000
+Segmento de Codigo start = 0x443000, end = 0x4cdbec
+Segmento de Dados  start = 0x4f6858, end = 0x4f8137
+Segmento de Pilha  start = 0xbff7f2c0
+</div></code></pre>
+<h3 id="buscando-informações-no-proc">Buscando informações no <em>/proc</em></h3>
+<p>Até aqui usamos códigos customizados para explorar o conteúdo de estruturas de dados do kernel, mas o kernel provê uma interface padrão para nós acessarmos tais informações.
+O mapa de memória particular de um processo pode ser obtido em <code>/proc/&lt;pid&gt;/maps</code>.
+Cada linha no arquivo descreve uma região de memória virtual contígua em um processo.</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">cat</span> /proc/102/maps
+</div></code></pre>
+<pre class="hljs"><code><div>0043d000-00443000 r--p 00000000 08:00 17         /bin/busybox
+00443000-004ce000 r-xp 00006000 08:00 17         /bin/busybox
+004ce000-004f6000 r--p 00091000 08:00 17         /bin/busybox
+004f6000-004f8000 r--p 000b9000 08:00 17         /bin/busybox
+004f8000-004f9000 rw-p 000bb000 08:00 17         /bin/busybox
+004f9000-0051a000 rw-p 00000000 00:00 0          [heap]
+b7d70000-b7d93000 r--p 00000000 08:00 159        /lib/libc.so.6
+b7d93000-b7f01000 r-xp 00023000 08:00 159        /lib/libc.so.6
+b7f01000-b7f87000 r--p 00191000 08:00 159        /lib/libc.so.6
+b7f87000-b7f89000 r--p 00217000 08:00 159        /lib/libc.so.6
+b7f89000-b7f8a000 rw-p 00219000 08:00 159        /lib/libc.so.6
+b7f8a000-b7f94000 rw-p 00000000 00:00 0 
+b7f94000-b7f96000 r--p 00000000 08:00 167        /lib/libresolv.so.2
+b7f96000-b7f9e000 r-xp 00002000 08:00 167        /lib/libresolv.so.2
+b7f9e000-b7fa2000 r--p 0000a000 08:00 167        /lib/libresolv.so.2
+b7fa2000-b7fa3000 r--p 0000d000 08:00 167        /lib/libresolv.so.2
+b7fa3000-b7fa4000 rw-p 0000e000 08:00 167        /lib/libresolv.so.2
+b7fa4000-b7fa8000 rw-p 00000000 00:00 0 
+b7fa8000-b7fac000 r--p 00000000 00:00 0          [vvar]
+b7fac000-b7fae000 r-xp 00000000 00:00 0          [vdso]
+b7fae000-b7faf000 r--p 00000000 08:00 154        /lib/ld-linux.so.2
+b7faf000-b7fd3000 r-xp 00001000 08:00 154        /lib/ld-linux.so.2
+b7fd3000-b7fe2000 r--p 00025000 08:00 154        /lib/ld-linux.so.2
+b7fe2000-b7fe4000 r--p 00033000 08:00 154        /lib/ld-linux.so.2
+b7fe4000-b7fe5000 rw-p 00035000 08:00 154        /lib/ld-linux.so.2
+bff60000-bff81000 rw-p 00000000 00:00 0          [stack]
+</div></code></pre>
+<p>No exemplo apresentado, a primeira linha descreve a região de código, a segunda e terceira linha as regiões de dados (estáticos e não estáticos).
+As regiões <em>heap</em> (BSS) e <em>stack</em> (pilha) são apresentadas individualmente, juntamente com outras regiões (biblioteca C).
+Para cada linha, são representadas suas permissões (leitura (x), escrita (w), execução (x) e privada (p) ou compartilhada (s)).
+Caso um processo tente acessar uma região pertencente ao seu espaço de endereçamento sem respeitas suas permissões, ocorrerá uma falha de segmentação.
+O próximo campo define o deslocamento, que será zero caso a região não tenha sido mapeada a partir de um arquivo (com <code>mmap</code>) e caso contrário o deslocamento a partir do início do arquivo é usado.</p>
+<h3 id="conclusão">Conclusão</h3>
+<p>Nós aprendemos como a memória de um processo é organizada. Então, vimos como estruturas de dados no kernel são usadas para gerenciar os segmentos. Verificamos que é possível determinar aproximadamente os endereços dos segmentos a partir de um programa C, depois, confirmarmos isso com através de um módulo de kernel.</p>
+<h3 id="atividade">Atividade</h3>
+<p>Modifique o módulo <code>segments.c</code> para que a função <code>print_mem</code> também exiba o intervalo da <em>heap</em> do processo.
+A <code>struct mm_struct</code> possui os campos <code>start_brk</code> e <code>brk</code>, que delimitam o início e o fim atual da <em>heap</em>, respectivamente.</p>
+<p>A saída esperada após a modificação deve incluir uma linha como:</p>
+<pre class="hljs"><code><div>Segmento de Heap   start = 0x4f9000, end = 0x51a000
+</div></code></pre>
+<p>Note que esses valores correspondem à VMA rotulada como <code>[heap]</code> visível em <code>/proc/&lt;pid&gt;/maps</code>.</p>
+
+</body>
+</html>
