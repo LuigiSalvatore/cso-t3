@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IO.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="construção-de-sistemas-operacionais">Construção de Sistemas Operacionais</h1>
+<p>Prof. Angelo Elias Dal Zotto <br>
+Escola Politécnica <br>
+PUCRS <br></p>
+<h2 id="laboratório-31----escalonamento-de-es">Laboratório 3.1 -- Escalonamento de E/S</h2>
+<h3 id="objetivo">Objetivo</h3>
+<p>O objetivo deste tutorial é servir como base para implementação e testes de um escalonador de disco.
+Iremos adicionar um novo disco no QEMU com a finalidade de testes de escalonamento.
+Não usaremos o <em>rootfs</em> (<em>/dev/sda</em>) para que as requisições de acesso ao disco gerados pelo sistema não interfiram em nossos testes.
+Depois aprenderemos como selecionar entre os diferentes escalonadores de disco disponíveis.</p>
+<h3 id="criando-uma-imagem-de-disco">Criando uma imagem de disco</h3>
+<p>Criaremos um arquivo que servirá como disco de testes para o nosso escalonador de discos.
+Tal arquivo terá como tamanho 1GB, portanto, não se preocupe em salvá-lo em seus repositórios.
+O nosso disco não conterá um sistema de arquivos válido, pois, faremos acessos a setores do disco diretamente sem considerar o sistema de arquivos.
+Use o comando <em>dd</em> para criar um arquivo, usando como entrada <em>/dev/zero</em> e como saída o arquivo <em>sdb.bin</em>.
+O parâmetro <em>bs</em> é o tamanho de cada bloco de dados, enquanto <em>count</em> é a quantidade de blocos copiados.
+Assim, 4096 * 262144 = 1GB.
+No diretório do <em>Buildroot</em>, execute:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">dd</span> <span class="hljs-keyword">if</span>=/dev/zero of=sdb.bin bs=4096 count=262144
+</div></code></pre>
+<h3 id="adicionando-o-disco-no-qemu">Adicionando o disco no QEMU</h3>
+<p>Agora queremos que o QEMU reconheça o arquivo <em>sdb.bin</em> como uma imagem de disco.
+Observe que um disco não precisa ter um sistema de arquivos para isso.
+O sistema de arquivos poderia ser criado através do Linux emulado pelo QEMU.
+Ainda, poderíamos usar ferramentas como <em>mkfs.ext4</em> ou <em>mkfs.fat</em> para criar o sistema de arquivos.
+Contudo, isso não será necessário.
+Para adicionar a nova imagem de disco ao QEMU é necessário incluir o mesmo no comando de execução do QEMU (<code>--hdb</code>).</p>
+<pre class="hljs"><code><div>$ qemu-system-i386 --kernel output/images/bzImage --hda output/images/rootfs.ext2 \
+	--hdb sdb.bin --nographic --append &quot;console=ttyS0 root=/dev/sda&quot;
+</div></code></pre>
+<p>Ao executar o QEMU, deve aparecer um dispositivo <em>sdb</em> no sistema:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">ls</span> /dev/sdb -lh
+</div></code></pre>
+<pre class="hljs"><code><div>brw-------    1 root     root        8,  16 May 21 14:42 /dev/sdb
+</div></code></pre>
+<p>A imagem de disco será acessada através do dispositivo <em>/dev/sdb</em>.</p>
+<h3 id="escrita-direta-em-disco">Escrita direta em disco</h3>
+<p>Podemos acessar um disco de maneira <em>raw</em>, ou seja, sem passar por um sistema de arquivos.
+Para tanto, basta abrirmos o dispositivo <em>/dev/sdb</em> e usar as funções <em>read() / write() / lseek()</em> para ler, escrever e posicionar-se no disco.
+Observe a semelhança nesse processo com o acesso a um arquivo comum.
+Vamos criar um programa de teste de acesso raw.
+Para isso, crie uma pasta <code>disk-test</code> em <code>apps</code> na raiz do buildroot:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">mkdir</span> -p apps/disk-test
+<span class="hljs-built_in">cd</span> apps/disk-test
+</div></code></pre>
+<p>No diretório criado, crie um arquivo <code>raw.c</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;errno.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fcntl.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>
+{
+	<span class="hljs-type">static</span> <span class="hljs-type">char</span> *buf = <span class="hljs-string">&quot;Hello World!&quot;</span>;
+
+	<span class="hljs-type">int</span> fd = open(<span class="hljs-string">&quot;/dev/sdb&quot;</span>, O_RDWR);
+	<span class="hljs-keyword">if</span> (fd &lt; <span class="hljs-number">0</span>){
+		perror(<span class="hljs-string">&quot;Failed to open the device...&quot;</span>);
+		<span class="hljs-keyword">return</span> errno;
+	}
+
+	<span class="hljs-comment">/* Posicionar-se no inicio do disco. */</span>
+	lseek(fd, <span class="hljs-number">0</span>, SEEK_SET);
+
+	<span class="hljs-comment">/* executa leitura. */</span>
+	write(fd, buf, <span class="hljs-built_in">strlen</span>(buf));
+
+	close(fd);
+
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<blockquote>
+<p><strong>Nota 1</strong>: o exemplo acima irá escrever a mensagem <em>&quot;Hello World!&quot;</em> no inicio do disco.</p>
+</blockquote>
+<blockquote>
+<p><strong>Nota 2</strong>: Observe que as aplicações de usuário não enxergam os setores do disco. Isso é tratado internamente no kernel, contudo, podemos saber qual setor do disco está sendo acessado. Para isso, basta verificar a posição atual no disco e dividir pelo tamanho do setor. Por exemplo, se a aplicação for acessar a posição 10030 do disco, podemos mapear essa posição a algum byte pertencente ao setor 2 (10030 / 4096 = 2,45).</p>
+</blockquote>
+<p>Para compilar automaticamente na geração da imagem, adicione o comando no <code>pre-build.sh</code></p>
+<pre class="hljs"><code><div>...
+<span class="hljs-variable">$BASE_DIR</span>/../output/host/bin/i686-linux-gcc <span class="hljs-variable">$BASE_DIR</span>/../apps/disk-test/raw.c -o <span class="hljs-variable">$BASE_DIR</span>/target/usr/bin/disk-test-raw
+</div></code></pre>
+<p>Lance o QEMU e execute o programa compilado. Não deve haver saída nenhuma.</p>
+<pre class="hljs"><code><div>disk-test-raw
+</div></code></pre>
+<p>Depois, em sua <strong>máquina hospedeira</strong>, execute o comando abaixo.</p>
+<pre class="hljs"><code><div>hexdump -C sdb.bin
+</div></code></pre>
+<p>Será possível ver a mensagem no início do disco:</p>
+<pre class="hljs"><code><div>00000000  48 65 6c 6c 6f 20 57 6f  72 6c 64 21 00 00 00 00  |Hello World!....|
+00000010  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+40000000
+</div></code></pre>
+<h3 id="cache-de-disco">Cache de disco</h3>
+<p>O Linux mantém uma cache dos acessos de leitura do disco.
+Isso significa que cada leitura no disco é armazenada temporariamente na memória RAM, caso seja acessada novamente no futuro próximo (seguindo os princípios de localidade).
+Entretanto, o Linux não carrega para a memória apenas o setor acessado e sim uma página, ou seja, tipicamente 4KB de dados.
+Isso equivale a 1 setores em um disco com 4096 bytes por setor.
+As escritas são executadas assim que possível.
+Contudo, uma escrita em uma região do disco que ainda não esta em cache irá requirer primeiramente a leitura da página.
+Isso acontece por que o disco aceita apenas escritas e leituras em blocos, e o menor bloco de escrita é o setor.
+Assim, mesmo que apenas um 1 byte seja modificado em um setor, será necessário carregar uma página na memória, modificar o byte em memória, e assim, realizar a escrita no disco.</p>
+<p>É possível esvaziar a cache de disco no Linux com o comando abaixo, e isso será necessário em nossos testes com escalonadores de disco.
+O comando abaixo deve ser executado dentro do QEMU quando quiser apagar a cache de páginas de disco.</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">echo</span> 3 &gt; /proc/sys/vm/drop_caches;
+</div></code></pre>
+<h3 id="selecionando-o-algoritmo-de-escalonamento-de-disco">Selecionando o algoritmo de escalonamento de disco</h3>
+<p>O Linux implementa diversas políticas de escalonamento que podem ser selecionadas através do diretório <em>sys</em>.
+É possível selecionar uma política diferente para cada disco do sistema.
+Observe as políticas de disco disponíveis para o dispostivo <em>/dev/sdb</em> com o comando abaixo:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">cat</span> /sys/block/sdb/queue/scheduler
+</div></code></pre>
+<pre class="hljs"><code><div>none [mq-deadline] kyber
+</div></code></pre>
+<p>O algoritmo em execução é apresentado entre colchetes.</p>
+<p>Para trocar de algoritmo basta efetuar o comando abaixo, com o nome do algoritmo desejado:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">echo</span> none &gt; /sys/block/sdb/queue/scheduler
+</div></code></pre>
+<p>Verifique se o comando funcionou:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">cat</span> /sys/block/sdb/queue/scheduler
+</div></code></pre>
+<pre class="hljs"><code><div>[none] mq-deadline kyber
+</div></code></pre>
+<h3 id="leitura-direta-em-disco">Leitura direta em disco</h3>
+<p>Para fazer uma leitura em um bloco raw, basta usar <code>lseek</code> para configurar o setor e <code>read</code> para ler.
+No diretório <code>apps/disk-test</code> crie o arquivo <code>sector-read.c</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;errno.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fcntl.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> SECTOR_SIZE 4096</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> DISK_SZ	1073741824</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> N_OPS 50</span>
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">echo</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *path, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *<span class="hljs-built_in">string</span>)</span>
+{
+    FILE *fd = fopen(path, <span class="hljs-string">&quot;w&quot;</span>);
+    fwrite(<span class="hljs-built_in">string</span>, <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">char</span>), <span class="hljs-built_in">strlen</span>(<span class="hljs-built_in">string</span>), fd);
+    fclose(fd);
+}
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">drop_caches</span><span class="hljs-params">()</span>
+{
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Cleaning disk cache...\n&quot;</span>);
+    echo(<span class="hljs-string">&quot;/proc/sys/vm/drop_caches&quot;</span>, <span class="hljs-string">&quot;3&quot;</span>);
+}
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">cfg_queue</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *disk)</span>
+{
+    <span class="hljs-type">static</span> <span class="hljs-type">char</span> namebuf[<span class="hljs-number">256</span>];
+
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Configuring scheduling queues...\n&quot;</span>);
+
+    <span class="hljs-comment">/* Desabilita agrupamentos */</span>
+    <span class="hljs-built_in">sprintf</span>(namebuf, <span class="hljs-string">&quot;/sys/block/%s/queue/nomerges&quot;</span>, disk);
+    echo(namebuf, <span class="hljs-string">&quot;2&quot;</span>);
+
+    <span class="hljs-comment">/* define 4Kb para o tamanho máximo de uma requisição */</span>
+    <span class="hljs-built_in">sprintf</span>(namebuf, <span class="hljs-string">&quot;/sys/block/%s/queue/max_sectors_kb&quot;</span>, disk);
+    echo(namebuf, <span class="hljs-string">&quot;4&quot;</span>);
+
+    <span class="hljs-comment">/* evita que o sistema faça a leitura de mais conteúdo do que o que foi requisitado */</span>
+    <span class="hljs-built_in">sprintf</span>(namebuf, <span class="hljs-string">&quot;/sys/block/%s/queue/read_ahead_kb&quot;</span>, disk);
+    echo(namebuf, <span class="hljs-string">&quot;0&quot;</span>);
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>
+{
+    <span class="hljs-type">static</span> <span class="hljs-type">char</span> buf[SECTOR_SIZE];
+	
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Starting sector read example...\n&quot;</span>);
+
+    drop_caches();
+    cfg_queue(<span class="hljs-string">&quot;sdb&quot;</span>);
+
+	srand(getpid());
+
+	<span class="hljs-type">int</span> fd = open(<span class="hljs-string">&quot;/dev/sdb&quot;</span>, O_RDWR);
+	<span class="hljs-keyword">if</span> (fd &lt; <span class="hljs-number">0</span>){
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Failed to open the device...\n&quot;</span>);
+		<span class="hljs-keyword">return</span> errno;
+	}
+
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; N_OPS; i++){
+		<span class="hljs-type">int</span> pos = (rand() % (DISK_SZ / SECTOR_SIZE));
+		
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;seek to block %d\n&quot;</span>, pos);
+		<span class="hljs-comment">/* Set position */</span>
+		lseek(fd, pos * SECTOR_SIZE, SEEK_SET);
+		<span class="hljs-comment">/* Peform read. */</span>
+		read(fd, buf, SECTOR_SIZE);
+	}
+	close(fd);
+
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<blockquote>
+<p><strong>Nota 1</strong>: o programa acima faz a limpeza de páginas de cache de I/O, e então configura as filas de I/O do disco sdb para não realizar agrupamento, limitar o tamanho máximo de uma requisição e não realizar read-ahead (fazer uma leitura de um setor adjacente sem que o mesmo seja requisitado explicitamente).</p>
+</blockquote>
+<blockquote>
+<p><strong>Nota 2</strong>: o programa calcula uma posição para o <code>lseek</code> computando um número de setor aleatório e então lê o setor completo.</p>
+</blockquote>
+<p>No <code>pre-build.sh</code> adicione a linha para configurar a compilação automática:</p>
+<pre class="hljs"><code><div>...
+<span class="hljs-variable">$BASE_DIR</span>/../output/host/bin/i686-linux-gcc <span class="hljs-variable">$BASE_DIR</span>/../apps/disk-test/sector-read.c -o <span class="hljs-variable">$BASE_DIR</span>/target/usr/bin/disk-test-sector-read
+</div></code></pre>
+<p>Execute <code>make</code> na raiz do buildroot e, no QEMU, execute o programa recém compilado.</p>
+<pre class="hljs"><code><div>disk-test-sector-read
+</div></code></pre>
+<p>Verifique as estatísticas de I/O para o disco:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">cat</span> /sys/block/sdb/stat
+</div></code></pre>
+<h2 id="atividades">Atividades</h2>
+<ul>
+<li>
+<p>Descubra o significado das colunas do <code>/sys/block/&lt;dev&gt;/stat</code> disponível na <a href="https://www.kernel.org/doc/Documentation/block/stat.txt">documentação</a>. Execute a aplicação <code>disk-test-sector-read</code> e verifique as estatísticas. Modifique o algoritmo de escalonamento e a aplicação, de forma a explorar as estratégias implementadas por diferentes escalonadores de disco. Para isso, é importante gerar um número considerável de acessos (centenas de milhares ou milhões). Compare as estatísticas de read I/O, read merges, read sectors, read ticks entre os escalonadores disponíveis.</p>
+</li>
+<li>
+<p>Modifique o programa para adicionar operações de escrita e também varie a quantidade de dados nas operações. Com a aplicação modificada, compare também as estatísticas de escrita.</p>
+</li>
+<li>
+<p>Modifique o programa para testar automaticamente todos os escalonadores disponíveis e imprimir as estatísticas formatadas de maneira legível.</p>
+</li>
+</ul>
+
+</body>
+</html>

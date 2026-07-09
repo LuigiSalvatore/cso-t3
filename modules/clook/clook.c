@@ -385,6 +385,6 @@ static void __exit clook_exit(void)
 module_init(clook_init);
 module_exit(clook_exit);
 
-MODULE_AUTHOR("TODO: preencher com os nomes do grupo");
-MODULE_DESCRIPTION("C-LOOK (Circular LOOK) I/O scheduler");
+MODULE_AUTHOR("Luigi Salvatore, Gian Lucca, Rodrigo Cenço");
+MODULE_DESCRIPTION("Circular LOOK I/O scheduler");
 MODULE_LICENSE("GPL");

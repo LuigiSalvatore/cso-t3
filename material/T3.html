@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>T3.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<div style="text-align: justify">
+<h1 id="construção-de-sistemas-operacionais">Construção de Sistemas Operacionais</h1>
+<p><strong>Prof. Angelo Elias Dal Zotto</strong><br></p>
+<img src="https://www.politecnica.pucrs.br/bs/imgs/escola-politecnica.png" width="385">
+<h2 id="trabalho-3">Trabalho 3</h2>
+<h3 id="descrição">Descrição</h3>
+<p>Este trabalho consiste na criação de um módulo escalonador de disco que
+implemente a polı́tica C-LOOK (Circular LOOK).
+O trabalho consiste na execução de 4 etapas:</p>
+<ol>
+<li>Compreensão das técnicas de escalonamento de disco, incluindo as implementações atuais do kernel Linux;</li>
+<li>Implementação do módulo de kernel conforme a polı́tica C-LOOK;</li>
+<li>Implementação de aplicação para testes;</li>
+<li>Avaliação de desempenho da implementação.</li>
+</ol>
+<h3 id="parâmetros">Parâmetros</h3>
+<p>O módulo de kernel a ser desenvolvido deverá ser parametrizável, de tal forma que a configuração do módulo possa ser definida em tempo de carga.
+Os seguintes parâmetros precisam ser definidos, sendo que estes irão influenciar o comportamento do módulo:</p>
+<ul>
+<li><strong>Tamanho da fila de requisições:</strong> Define o número de requisições que deverão ser enfileiradas antes de se realizar o despacho das mesmas. Esse parâmetro especifica a granularidade com a qual o algoritmo irá trabalhar, ou seja, quando a fila ficar cheia devem ser atendidas as solicitações. Recomenda-se usar um valor entre 20 e 100 requisições.</li>
+<li><strong>Tempo máximo de espera (em milisegundos):</strong> Define o tempo máximo em que requisições que estão na fila devem ser atendidas. Passado o tempo de espera após a última requisição, mesmo que a fila não esteja cheia as requisições nela armazenadas deverão ser atendidas. Recomenda-se um valor entre 20ms e 100ms.</li>
+<li><strong>Modo de depuração:</strong> caso habilitado, mensagens sobre o comportamento do algoritmo deverão ser exibidas no log do kernel. Por exemplo, requisições adicionadas na fila, requisições na ordem em que são atendidas, tempo dos eventos, entre outros. É importante que não sejam geradas mensagens de depuração no terminal, apenas no log do kernel.</li>
+</ul>
+<h3 id="avaliação-de-desempenho">Avaliação de desempenho</h3>
+<p>Como estamos usando um simulador com precisão a nível de instrução, não é possı́vel obter medidas efetivas de tempo para comparação entre polı́ticas de escalonamento.
+Outro agravante é que as requisições de acesso a disco do Linux emulado estão sujeitas às polı́ticas de escalonamento do SO host.
+Contudo, é possível avaliar a efetividade da implementação comparando a ordem das requisições de acesso a disco recebidas pelo módulo com a ordem em que são atendidas.</p>
+<p>Se as requisições forem reordenadas segundo o algoritmo C-LOOK, teremos uma redução no total de setores percorridos.
+A ordem de chegada das requisições ao módulo equivale ao comportamento do escalonador FCFS (First Come, First Served), pois sem reordenação as requisições seriam atendidas exatamente na sequência em que chegaram.
+Desta forma, caso a depuração esteja habilitada, a implementação do módulo deve exibir os setores na ordem de chegada (que representa o comportamento FCFS) e na ordem em que forem sendo atendidos (ordem C-LOOK), indicando também quando ocorre o salto circular (retorno ao menor setor pendente após atender o maior), e ao final uma comparação entre o número total de setores que seriam percorridos na ordem de chegada (FCFS) e o número efetivamente percorrido com a reordenação C-LOOK.
+<strong>Essa comparação é extraída de uma única execução com o módulo C-LOOK carregado. Não é necessário realizar uma segunda execução com o escalonador <code>none</code> (FCFS) para obter os dados de referência, pois a própria ordem de chegada reportada pelo módulo já representa o comportamento FCFS.</strong>
+Assim, é importante gerar um grande número de requisições de disco com a aplicação de teste, evitando que o escalonador fique sem trabalho a fazer.
+A forma recomendada é criar uma aplicação de teste que utilize <code>fork()</code> para criar um grande número de processos que geram requisições de leitura e escrita em regiões aleatórias do disco.</p>
+<p>Atente-se para gerar requisições de leitura e escrita, e que a faixa de valores das requisições cubram todo o tamanho do disco virtual utilizado.
+Por exemplo, se um disco de 4MB estiver sendo utilizado e forem considerados blocos com tamanho de 4096 bytes, devem ser geradas requisições com valores (número do bloco) entre 0 e 1023.
+Dessa forma, os seguintes argumentos precisam ser definidos e passados em tempo de execução para aplicação de testes:</p>
+<ul>
+<li>Tamanho do bloco (em bytes, potência de dois);</li>
+<li>Tamanho do disco (em blocos);</li>
+<li>Número de operações de entrada e saı́da;</li>
+<li>Percentual de escritas (valor entre 0 e 100, sendo o restante operações de leitura);</li>
+<li>Tamanho mı́nimo e máximo de cada requisição (valor menor ou igual ao tamanho do bloco);</li>
+<li>Número de processos concorrentes (gerados a partir do <code>fork</code>).</li>
+</ul>
+<p>A aplicação de testes deverá ser utilizada para as comparações e a escrita do relatório.</p>
+<h3 id="dicas-de-implementação">Dicas de implementação</h3>
+<p>As versões recentes do Linux utilizam exclusivamente a infraestrutura <strong>blk-mq</strong> (<em>Multi-Queue Block IO</em>).
+O arquivo <a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/block/mq-deadline.c?h=v6.12.27">block/mq-deadline.c</a> do código-fonte do kernel Linux é o escalonador mais simples e serve como boa referência para entender o fluxo de callbacks e o uso de suas estruturas de dados.
+Sempre quando houver dúvidas, verifique como o <code>mq-deadline</code> implementa a sua política.</p>
+<p>Um escalonador de I/O é definido por uma <code>struct elevator_type</code> incluída por <a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/block/elevator.h?h=v6.12.27">block/elevator.h</a>.
+Esse é um header interno do sistema de blocos do Linux, dado que sua estabilidade não é garantida para módulos out-of-tree (fora da árvore principal do código fonte do Kernel Linux).
+Para acessá-lo, precisamos incluir a seguinte linha no início <code>Makefile</code> do módulo:</p>
+<pre class="hljs"><code><div>ccflags-y     := -I$(src)/../../output/build/linux-6.12.27/block
+</div></code></pre>
+<p>Então, o header interno deve ser incluído com <code>#include &quot;elevator.h&quot;</code>.
+Um exemplo de uso da estrutura é dado abaixo:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;elevator.h&quot;</span></span>
+
+<span class="hljs-type">static</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">elevator_type</span> <span class="hljs-title">clook</span> =</span> {
+    .ops = {
+        .init_sched = clook_init_sched,
+        .exit_sched = clook_exit_sched,
+        .insert_requests = clook_insert_requests,
+        .dispatch_request = clook_dispatch_request,
+        .has_work = clook_has_work,
+        .finish_request = clook_finish_request
+    },
+    .elevator_name = <span class="hljs-string">&quot;clook&quot;</span>,
+    .elevator_owner = THIS_MODULE,
+};
+</div></code></pre>
+<p>A <code>struct elevator_type</code> deve ser registrada com <code>elv_register()</code> e removida com <code>elv_unregister()</code>.
+O campo <code>elevator_name</code> define o nome pelo qual o escalonador poderá ser selecionado via sysfs (<code>/sys/block/&lt;dev&gt;/queue/scheduler</code>).
+As callbacks disponíveis estão definidas por uma <code>struct elevator_mq_ops</code> também incluída por <a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/block/elevator.h?h=v6.12.27">block/elevator.h</a>.
+Nem todas as callbacks precisam ser implementadas.
+Para uma política C-LOOK, as seguintes são suficientes:</p>
+<ul>
+<li><strong><code>int clook_init_sched(struct request_queue *q, struct elevator_type *e)</code>:</strong> chamada quando o escalonador é associado a um dispositivo. Essa função deve primeiramente chamar a função <code>elevator_alloc(q, e)</code> que retorna um ponteiro para uma fila alocada do tipo <code>struct elevator queue</code>. Então, deve inicializar a estrutura de dados que será definida para implementar a lógica do C-LOOK, por exemplo, a estrutura com requisições pendentes, a posição atual do cabeçote e a direção. A estrutura de dados do C-LOOK deverá ser apontada por <code>eq-&gt;elevator_data</code> (onde <code>eq</code> é o nome do ponteiro para <code>struct elevator_queue</code>). Ao fim, chame a função <code>blk_queue_flag_set(QUEUE_FLAG_SQ_SCHED, q)</code> para o escalonador sinalizar que trabalha de forma similar a um escalonador de única fila, configure o número máximo de requisições pendentes com <code>q-&gt;nr_requests = 128</code> e aponte o escalonador da fila <code>q-&gt;elevator = eq</code>. Confira a função de inicialização do <code>mq-deadline</code>, <code>dd_init_sched</code>, para melhor entendimento;</li>
+<li><strong><code>void clook_exit_sched(struct elevator_queue *e)</code>:</strong> chamada ao remover o escalonador. Deve limpar a estrutura de dados criada para o C-LOOK e liberar toda memória que foi alocada em <code>init_sched</code>.</li>
+<li><strong><code>bool clook_has_work(struct blk_mq_hw_ctx *hctx)</code>:</strong> retorna verdadeiro se há requisições aguardando despacho. Deve retornar true somente quando o timer expirou ou quando a fila do C-LOOK está cheia. Para acessar o <code>elevator_data</code> por meio do <code>hctx</code> use <code>hctx-&gt;queue-&gt;elevator-&gt;elevator_data</code>.</li>
+<li><strong><code>void clook_insert_requests(struct blk_mq_hw_ctx *hctx, struct list_head *list, blk_insert_t flags)</code>:</strong> Insere uma requisição à fila. Cada requisição deve ser retirada dessa lista e inserida na fila interna do escalonador. O nome do campo list_head da requisição para iterar na lista é <code>queuelist</code>.</li>
+<li><strong><code>struct request *clook_dispatch_request(struct blk_mq_hw_ctx *hctx)</code>:</strong> chamado pelo kernel para obter a próxima requisição a ser enviada ao hardware. Deve retornar a próxima requisição segundo a política C-LOOK. Remove a requisição selecionada da fila e atualiza a posição do cabeçote. Retorna <code>NULL</code> se a fila estiver vazia.</li>
+<li><strong><code>void clook_finish_request(struct request *rq)</code>:</strong> chamada após a conclusão de uma requisição pelo hardware. Ela precisa estar presente, mas não é necessário implementar sua funcionalidade, ou seja, <code>return;</code> já é suficiente.</li>
+</ul>
+<p>Outras funções úteis:</p>
+<ul>
+<li><strong><code>blk_mq_run_hw_queue(hctx, true):</code></strong> força o kernel a disparar uma chamada do <code>has_work</code>;</li>
+<li><strong><code>blk_rq_pos(rq)</code>:</strong> retorna o número do setor de uma requisição <code>struct request *rq</code>;</li>
+</ul>
+<p>Outras dicas:</p>
+<ul>
+<li>Use <code>linux/hrtimer.h</code> para implementar o temporizador. Já trabalhamos com essa API no laboratório 2.4;</li>
+<li>As callbacks <code>insert_requests</code> e <code>dispatch_request</code> podem ser chamadas concorrentemente, mas não podem ser postas para dormir por uma mutex. Para resolver, use uma spinlock quando for acessar a fila do C-LOOK;</li>
+<li>O hrtimer pode modificar o estado dos dados do C-LOOK, necessitando também o uso da spinlock. Porém, o hrtimer usa dentro de uma interrupção. Portanto, sempre use <code>spin_lock_irqsave</code> e <code>spin_lock_irqrestore</code> ao invés de <code>spin_lock</code> e <code>spin_unlock</code>. Verifique a documentação da spinlock no Moodle.</li>
+</ul>
+<h3 id="entrega">Entrega</h3>
+<p>Este trabalho deverá ser realizado em grupos de 3 ou 4 integrantes (iguais ao do T1/T2, indicados no Moodle) e apresentado no dia 10/07 (apresentação em torno de 10 minutos).
+Para a entrega, é esperado que apenas um dos integrantes envie pelo Moodle um arquivo compactado do projeto com o nome dos integrantes, contendo os scripts criados (arquivo <code>.config</code> e pasta <code>custom-scripts</code>, por exemplo), os arquivos contendo o código fonte da aplicação implementada (pasta <code>apps</code>, por exemplo), o código fonte do módulo implementado (pasta <code>modules</code>, por exemplo) e um relatório.
+Uma estrutura do <code>.zip</code> criado para entrega pode se parecer com a abaixo:</p>
+<pre class="hljs"><code><div>.
+├── apps
+│   └── clook-teste.c
+├── custom-scripts
+│   ├── network-config
+│   ├── pre-build.sh
+│   └── qemu-ifup
+├── modules
+│   └── clook
+│       ├── Makefile
+│       └── clook.c
+├── Relatório.pdf
+└── .config
+</div></code></pre>
+<p>O relatório deverá apresentar resultados que ilustram o funcionamento do algoritmo e sua comparação com a polı́tica FCFS, com análise e discussão dos resultados obtidos em cada caso.
+Como descrito na seção de Avaliação de desempenho, os dados do FCFS são obtidos da mesma execução com o módulo C-LOOK — a ordem de chegada registrada no log de depuração representa o comportamento FCFS. <strong>Não é necessário (nem correto) realizar uma execução separada com o escalonador <code>none</code> para obter os dados de comparação.</strong>
+Os casos de teste a seguir devem ser executados com o módulo C-LOOK e os resultados comparados (setores na ordem de chegada vs. setores na ordem C-LOOK):</p>
+<ol>
+<li><strong>Acesso aleatório puro:</strong> grande número de operações com endereços distribuídos uniformemente por todo o disco, alta concorrência. Discuta por que o ganho do C-LOOK em relação ao FCFS é significativo nesse padrão e como a varredura unidirecional circular contribui para isso.</li>
+<li><strong>Acesso sequencial:</strong> operações com endereços crescentes e sequenciais. Discuta por que o ganho do C-LOOK em relação ao FCFS é menor nesse padrão.</li>
+<li><strong>Fila pequena vs. fila grande:</strong> execute o caso 1 alterando o tamanho da fila entre os extremos recomendados. Analise como esse parâmetro influencia a redução de setores percorridos.</li>
+<li><strong>Timeout curto vs. timeout longo:</strong> execute o caso 1 alterando o tempo máximo de espera entre os extremos recomendados. Discuta o compromisso entre tempo de espera e eficiência do escalonamento.</li>
+<li><strong>Carga mista com predominância de escritas:</strong> repita o caso 1 com percentuais elevados de escritas. Discuta se e por que o comportamento difere do caso com predominância de leituras.</li>
+</ol>
+<p>Para cada caso, o relatório deve incluir: a configuração utilizada (parâmetros do módulo e da aplicação de testes), os resultados numéricos obtidos (setores percorridos com e sem reordenação), e uma discussão que explique o comportamento observado com base no funcionamento dos algoritmos.</p>
+<h3 id="avaliação">Avaliação</h3>
+<table>
+<thead>
+<tr>
+<th>Peso</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10%</td>
+<td>Ciclo de vida completo do módulo: Módulo carrega e escalonador aparece em <code>/sys/block/&lt;dev&gt;/queue/scheduler</code>; remoção do módulo somente quando não há disco usando; <code>exit_sched</code> liberando todos os recursos</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>Despacho automático ao atingir o tamanho da fila de requisições, com o parâmetro configurável em tempo de carga</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>Timer dispara corretamente após e força o despacho de uma fila não cheia; parâmetro configurável em tempo de carga</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>Aplicação de teste funcionando com todos os parâmetros especificados</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>Modo debug exibe setores na ordem de chegada, ordem de atendimento, direção e comparativo de setores percorridos</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>Política C-LOOK correta: varredura em sentido crescente de setores com salto circular ao menor setor pendente</td>
+</tr>
+<tr>
+<td>40%</td>
+<td>Relatório: resultados numéricos e discussão crítica dos 5 casos de teste</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>
