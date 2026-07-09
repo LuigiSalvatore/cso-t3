@@ -27,6 +27,7 @@ emulada com [QEMU](https://www.qemu.org/) (`qemu_x86` / `qemu-system-i386`).
 │   └── pre-build-snippet.sh # Linhas a colar no seu pre-build.sh existente
 ├── scripts/
 │   ├── setup-buildroot.sh   # Automatiza TODO o setup, do zero, ate o QEMU pronto
+│   ├── run-report-cases.sh  # Roda os 7 casos de teste do relatorio dentro do guest
 │   ├── create-disk.sh       # Cria o disco de testes (sdb.bin), standalone
 │   └── run-qemu.sh          # Sobe o QEMU com o disco de testes anexado, standalone
 └── README.md
@@ -95,14 +96,30 @@ Com `clook_debug=1`, o módulo registra no log do kernel (visível via `dmesg`):
 dmesg | grep clook
 ```
 
+> **Nota sobre o terminal vs. o log do kernel:** o enunciado exige que as
+> mensagens de depuração apareçam *apenas* no log do kernel, não no
+> terminal. As mensagens usam nível `KERN_DEBUG`, mas isso sozinho não
+> garante que elas fiquem fora do console serial (`ttyS0`), pois isso
+> depende do `console_loglevel` do kernel. Os scripts deste repositório já
+> inicializam o QEMU com `loglevel=4` na linha de append, o que suprime
+> mensagens de nível `INFO`/`DEBUG` do console mantendo-as disponíveis via
+> `dmesg`. Se estiver usando um comando de QEMU próprio, adicione
+> `loglevel=4` ao `--append`, ou rode `dmesg -n 4` dentro do guest antes
+> dos testes.
+
 ## Aplicação de teste (`apps/clook-teste.c`)
 
 Gera uma carga de E/S concorrente para exercitar o escalonador, usando
 acesso **raw** ao dispositivo de bloco (sem sistema de arquivos) com
-`O_DIRECT`, para que as requisições cheguem de fato ao escalonador em vez de
-serem absorvidas pela cache de página. A concorrência é obtida via `fork()`,
-o que permite manter várias requisições pendentes simultaneamente mesmo com
-chamadas de E/S bloqueantes em cada processo.
+`open()`/`pread()`/`pwrite()` comuns — o mesmo padrão do `sector-read.c`
+do Laboratório 3.1. Antes de gerar carga, a aplicação limpa a cache de
+página (`drop_caches`) e configura a fila do dispositivo (`nomerges=2`,
+`max_sectors_kb` no tamanho do bloco usado, `read_ahead_kb=0`), para que
+as requisições cheguem ao escalonador tal como emitidas pela aplicação,
+sem agrupamento ou particionamento pelo bloco genérico e sem leitura
+antecipada. A concorrência é obtida via `fork()`, o que permite manter
+várias requisições pendentes simultaneamente mesmo com chamadas de E/S
+bloqueantes em cada processo.
 
 ```sh
 clook-teste -d /dev/sdb -b 4096 -s 1024 -n 10000 -w 30 -m 512 -M 4096 -p 8
@@ -118,12 +135,35 @@ clook-teste -d /dev/sdb -b 4096 -s 1024 -n 10000 -w 30 -m 512 -M 4096 -p 8
 | `-m` | Tamanho mínimo de cada requisição em bytes (≤ `-b`) | = `-b` |
 | `-M` | Tamanho máximo de cada requisição em bytes (≤ `-b`) | = `-b` |
 | `-p` | Número de processos concorrentes (`fork`) | 4 |
-| `-T` | Desabilita a configuração automática de `nomerges`/`read_ahead_kb` | — |
+| `-a` | Padrão de acesso: `random` ou `sequential` (ver abaixo) | `random` |
+| `-T` | Desabilita a configuração automática de `nomerges`/`max_sectors_kb`/`read_ahead_kb` | — |
+
+**Padrão de acesso (`-a`)** — implementa os dois primeiros casos de teste
+exigidos no enunciado:
+
+- `random`: cada operação sorteia um bloco uniformemente em
+  `[0, disk_blocks)` — caso de teste **"Acesso aleatório puro"**.
+- `sequential`: o disco é dividido em `-p` intervalos contíguos iguais
+  (um por processo); cada processo avança um bloco por operação dentro
+  do seu intervalo, voltando ao início ao chegar ao fim — caso de teste
+  **"Acesso sequencial"**. Para reproduzir o caso exatamente como descrito
+  no enunciado (um único fluxo de endereços crescentes, sem concorrência
+  fragmentando o padrão), use `-p 1`:
+
+  ```sh
+  clook-teste -d /dev/sdb -b 4096 -s 1024 -n 10000 -w 30 -p 1 -a sequential
+  ```
+
+  Com `-p` maior que 1 em modo sequencial, a aplicação imprime um aviso
+  explicando que o escalonador verá múltiplos fluxos crescentes
+  intercalados (ainda útil para outros propósitos, mas não é o caso "1
+  fluxo sequencial puro" do enunciado).
 
 Antes de iniciar, a aplicação limpa a cache de página
 (`/proc/sys/vm/drop_caches`) e, por padrão, ajusta `/sys/block/<dev>/queue/`
-(`nomerges=2`, `read_ahead_kb=0`) para que a carga gerada reflita fielmente
-as requisições vistas pelo escalonador.
+(`nomerges=2`, `max_sectors_kb=<tamanho do bloco em KB>`, `read_ahead_kb=0`)
+para que a carga gerada reflita fielmente as requisições vistas pelo
+escalonador.
 
 ## Como compilar e rodar
 
@@ -169,6 +209,7 @@ Pré-requisito: ambiente Buildroot já configurado para o alvo `qemu_x86`
    ```sh
    cp -r modules/clook  <buildroot>/modules/clook
    cp    apps/clook-teste.c  <buildroot>/apps/clook-teste.c
+   cp    scripts/run-report-cases.sh  <buildroot>/custom-scripts/run-report-cases.sh
    ```
 
 2. **Ajuste `modules/clook/Makefile`** se a versão do kernel gerado pelo
@@ -208,7 +249,11 @@ Pré-requisito: ambiente Buildroot já configurado para o alvo `qemu_x86`
    echo clook > /sys/block/sdb/queue/scheduler
    cat /sys/block/sdb/queue/scheduler        # confirma: ... [clook] ...
 
+   # Caso "Acesso aleatorio puro"
    clook-teste -d /dev/sdb -b 4096 -s 1024 -n 20000 -w 30 -m 512 -M 4096 -p 8
+
+   # Caso "Acesso sequencial" (endereços crescentes, um unico fluxo)
+   clook-teste -d /dev/sdb -b 4096 -s 1024 -n 20000 -w 30 -m 512 -M 4096 -p 1 -a sequential
 
    dmesg | grep clook                        # ordem de chegada x ordem C-LOOK
    cat /sys/block/sdb/stat                   # estatísticas de E/S do bloco
@@ -227,3 +272,135 @@ Pré-requisito: ambiente Buildroot já configurado para o alvo `qemu_x86`
 - [`block/mq-deadline.c`](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/block/mq-deadline.c?h=v6.12.27) — escalonador de referência usado como base de comparação de estrutura/fluxo de callbacks.
 - [`block/elevator.h`](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/block/elevator.h?h=v6.12.27) — definição de `struct elevator_type` e `struct elevator_mq_ops`.
 - [Documentação de `/sys/block/<dev>/stat`](https://www.kernel.org/doc/Documentation/block/stat.txt).
+
+## Coletando os dados para o relatório
+
+O relatório em si não é escopo deste repositório, mas gerar os números que
+ele precisa é. O enunciado pede 5 casos de teste, sendo que os casos 3 e 4
+comparam dois extremos cada — ou seja, **7 execuções** ao todo, cada uma
+produzindo um par (setores em ordem de chegada = FCFS) x (setores em ordem
+C-LOOK).
+
+### Por que não basta rodar `clook-teste` 7 vezes seguidas
+
+Os contadores acumulados (`fcfs_sectors`, `clook_sectors`) vivem dentro da
+instância do escalonador, que só é criada/destruída quando você atribui ou
+remove o `clook` de `/sys/block/sdb/queue/scheduler` (`init_sched`/
+`exit_sched`). Se você rodar vários casos sem reatribuir o escalonador entre
+eles, os números de um caso se somam aos do anterior. **Reinicie os
+contadores entre casos** com:
+
+```sh
+echo none  > /sys/block/sdb/queue/scheduler
+echo clook > /sys/block/sdb/queue/scheduler
+```
+
+Também vale saber que `clook_queue_size`, `clook_timeout_ms` e
+`clook_debug` podem ser alterados **em tempo de execução**, sem precisar
+recarregar o módulo, via `/sys/module/clook/parameters/<nome>` (todos
+registrados com permissão `0644`).
+
+### Script de coleta automática (`run-report-cases`)
+
+Para não fazer isso manualmente 7 vezes, este repositório inclui
+`scripts/run-report-cases.sh`, que já é copiado para o guest como
+`run-report-cases` pelo `pre-build.sh` (tanto no fluxo manual quanto pelo
+`setup-buildroot.sh`). Dentro do QEMU:
+
+```sh
+insmod /lib/modules/extra/clook.ko clook_debug=1
+echo clook > /sys/block/sdb/queue/scheduler
+
+run-report-cases /dev/sdb
+```
+
+O script executa, nessa ordem, reiniciando os contadores entre cada um:
+
+| Caso | queue_size | timeout_ms | padrão | processos | escritas |
+|---|---|---|---|---|---|
+| 1 — Acesso aleatório puro, alta concorrência | 32 | 50 | random | 16 | 30% |
+| 2 — Acesso sequencial | 32 | 50 | sequential | 1 | 30% |
+| 3a — Fila pequena | 20 | 50 | random | 16 | 30% |
+| 3b — Fila grande | 100 | 50 | random | 16 | 30% |
+| 4a — Timeout curto | 32 | 20 | random | 16 | 30% |
+| 4b — Timeout longo | 32 | 100 | random | 16 | 30% |
+| 5 — Predominância de escritas | 32 | 50 | random | 16 | 80% |
+
+Os valores de `queue_size`/`timeout_ms` nos casos 1, 2 e 5 são os padrões
+recomendados (meio da faixa 20–100); nos casos 3 e 4, apenas o parâmetro em
+teste varia, mantendo os demais iguais ao caso 1 — como o próprio enunciado
+pede. Ajuste `NUM_OPS`, `PROCS`, `BLOCK_SIZE` ou `DISK_BLOCKS` via variáveis
+de ambiente se quiser uma carga maior/menor:
+
+```sh
+NUM_OPS=50000 PROCS=32 run-report-cases /dev/sdb
+```
+
+Ao final, cada caso terá um log em `/root/resultados-t3/<caso>.log`
+contendo as linhas de chegada, despacho, saltos circulares e o comparativo
+final. Para ver o resumo de um caso:
+
+```sh
+cat /root/resultados-t3/1-aleatorio_alta_concorrencia.log
+```
+
+A linha que interessa para a tabela do relatório é a última
+`removendo escalonador: ... setores FCFS=X, setores C-LOOK=Y, economia=Z`
+de cada arquivo — ela reflete o total acumulado da execução inteira.
+
+### Tirando os dados do guest para o host
+
+Como o ambiente não tem uma pasta compartilhada nem (por padrão) um
+servidor SSH configurado, a forma mais simples de levar os logs para fora
+do QEMU e usá-los no relatório é gravar a transcrição inteira da sessão do
+console serial num arquivo do host. Em vez de `./vai.sh` diretamente, rode:
+
+```sh
+script -c ./vai.sh sessao-t3.log
+```
+
+Isso grava tudo o que aparece no terminal (comandos digitados e saídas,
+incluindo os `cat` dos logs) em `sessao-t3.log`, na raiz do Buildroot, no
+**host** — é esse arquivo que fica mais fácil de recortar para colar no
+relatório. Alternativas, caso prefira:
+
+- Instalar o `dropbear` (SSH) na distribuição — veja o "Desafio" do
+  Laboratório 1.2 — e usar `scp` para copiar `/root/resultados-t3/*.log`
+  para o host.
+- Rodar `cat /root/resultados-t3/*.log` no guest com o console já sendo
+  capturado por `script`, e depois separar os trechos manualmente.
+
+
+
+O enunciado exige um `.zip` com uma estrutura específica, incluindo o
+`.config` do Buildroot (gerado só depois que você roda o `menuconfig`) e o
+relatório (fora do escopo deste repositório). Depois de compilar tudo, monte
+o pacote a partir da raiz do Buildroot:
+
+```sh
+BR_DIR=~/linuxdistro/buildroot-2025.02.11   # ajuste para o seu caminho
+DEST=~/entrega-t3
+mkdir -p "$DEST"/{apps,modules/clook,custom-scripts}
+
+cp "$BR_DIR/apps/clook-teste.c"                 "$DEST/apps/"
+cp "$BR_DIR/modules/clook/clook.c"              "$DEST/modules/clook/"
+cp "$BR_DIR/modules/clook/Makefile"             "$DEST/modules/clook/"
+cp "$BR_DIR/custom-scripts/pre-build.sh"        "$DEST/custom-scripts/"
+cp "$BR_DIR/custom-scripts/network-config"      "$DEST/custom-scripts/"   # se estiver usando rede
+cp "$BR_DIR/custom-scripts/qemu-ifup"           "$DEST/custom-scripts/"   # se estiver usando rede
+cp "$BR_DIR/.config"                            "$DEST/"
+# cp seu-relatorio.pdf "$DEST/Relatório.pdf"    # entregue separadamente pelo grupo
+
+cd ~ && zip -r entrega-t3.zip entrega-t3
+```
+
+Resultando exatamente na estrutura pedida:
+
+```
+.
+├── apps/clook-teste.c
+├── custom-scripts/{network-config,pre-build.sh,qemu-ifup}
+├── modules/clook/{Makefile,clook.c}
+├── Relatório.pdf
+└── .config
+```

@@ -273,6 +273,10 @@ cp "$BASE_DIR/../modules/clook/clook.ko" "$BASE_DIR/target/lib/modules/extra/"
 # --- Aplicacao de teste do C-LOOK -------------------------------------------
 "$BASE_DIR/../output/host/bin/i686-linux-gcc" \
 	"$BASE_DIR/../apps/clook-teste.c" -O2 -Wall -o "$BASE_DIR/target/usr/bin/clook-teste"
+
+# --- Script de coleta de dados para o relatorio -----------------------------
+cp "$BASE_DIR/../custom-scripts/run-report-cases.sh" "$BASE_DIR/target/usr/bin/run-report-cases"
+chmod +x "$BASE_DIR/target/usr/bin/run-report-cases"
 EOF
 	} > custom-scripts/pre-build.sh
 	chmod +x custom-scripts/pre-build.sh
@@ -282,6 +286,8 @@ EOF
 	cp "${REPO_ROOT}/modules/clook/clook.c"   modules/clook/clook.c
 	cp "${REPO_ROOT}/modules/clook/Makefile"  modules/clook/Makefile
 	cp "${REPO_ROOT}/apps/clook-teste.c"      apps/clook-teste.c
+	cp "${REPO_ROOT}/scripts/run-report-cases.sh" custom-scripts/run-report-cases.sh
+	chmod +x custom-scripts/run-report-cases.sh
 
 	log "Arquivos copiados. Conteudo de custom-scripts/pre-build.sh:"
 	echo "----------------------------------------------------------------"
@@ -371,7 +377,7 @@ exec sudo qemu-system-i386 \
 	--hda output/images/rootfs.ext2 \
 	--hdb sdb.bin \
 	--nographic \
-	--append "console=ttyS0 root=/dev/sda"
+	--append "console=ttyS0 root=/dev/sda loglevel=4"
 EOF
 	else
 		cat > vai.sh <<'EOF'
@@ -383,7 +389,7 @@ exec qemu-system-i386 \
 	--hda output/images/rootfs.ext2 \
 	--hdb sdb.bin \
 	--nographic \
-	--append "console=ttyS0 root=/dev/sda"
+	--append "console=ttyS0 root=/dev/sda loglevel=4"
 EOF
 	fi
 	chmod +x vai.sh

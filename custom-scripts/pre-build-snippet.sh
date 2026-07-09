@@ -19,3 +19,7 @@ cp "$BASE_DIR/../modules/clook/clook.ko" "$BASE_DIR/target/lib/modules/extra/"
 # --- Aplicacao de teste ------------------------------------------------------
 "$BASE_DIR/../output/host/bin/i686-linux-gcc" \
 	"$BASE_DIR/../apps/clook-teste.c" -O2 -Wall -o "$BASE_DIR/target/usr/bin/clook-teste"
+
+# --- Script de coleta de dados para o relatorio -----------------------------
+cp "$BASE_DIR/../custom-scripts/run-report-cases.sh" "$BASE_DIR/target/usr/bin/run-report-cases"
+chmod +x "$BASE_DIR/target/usr/bin/run-report-cases"

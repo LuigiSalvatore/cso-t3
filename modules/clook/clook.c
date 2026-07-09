@@ -56,10 +56,18 @@ module_param(clook_debug, bool, 0644);
 MODULE_PARM_DESC(clook_debug,
 	"Habilita mensagens de depuracao no log do kernel (padrao: desabilitado)");
 
+/* As mensagens de depuracao usam KERN_DEBUG (nivel 7, o mais baixo) para
+ * reduzir a chance de aparecerem no console serial (terminal) alem do log
+ * do kernel. Isso sozinho, porem, nao garante a supressao no console: o
+ * limiar (console_loglevel) e uma configuracao separada do kernel. Para
+ * garantir que nada apareca no terminal, inicialize o QEMU com o
+ * parametro de boot "loglevel=4" (ja incluido nos scripts deste
+ * repositorio) ou rode "dmesg -n 4" dentro do guest antes dos testes. Em
+ * ambos os casos, as mensagens continuam disponiveis via "dmesg". */
 #define clook_dbg(fmt, ...)                                    \
 	do {                                                    \
 		if (clook_debug)                                 \
-			printk(KERN_INFO "clook: " fmt, ##__VA_ARGS__); \
+			printk(KERN_DEBUG "clook: " fmt, ##__VA_ARGS__); \
 	} while (0)
 
 /* ------------------------------------------------------------------ */

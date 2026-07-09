@@ -19,4 +19,4 @@ qemu-system-i386 \
 	--hda output/images/rootfs.ext2 \
 	--hdb "$SDB" \
 	--nographic \
-	--append "console=ttyS0 root=/dev/sda"
+	--append "console=ttyS0 root=/dev/sda loglevel=4"

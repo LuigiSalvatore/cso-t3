@@ -1,0 +1,49 @@
+# --- Buildroot ---------------------------------------------------------
+# Caso voce rode scripts/setup-buildroot.sh ou clone o Buildroot dentro
+# deste repositorio, nada disso deve ser versionado (e gigante e gerado).
+buildroot-*/
+output/
+dl/
+.config
+.config.old
+defconfig
+br-*
+.br-*
+
+# --- Discos de teste / QEMU ---------------------------------------------
+sdb.bin
+*.bin
+*.img
+*.qcow2
+vai.sh
+
+# --- Progresso do setup-buildroot.sh -------------------------------------
+.clook_setup_state
+
+# --- Artefatos de build C -------------------------------------------------
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.symvers
+*.order
+*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+
+# --- Binarios compilados localmente (fora do fluxo do Buildroot) --------
+clook-teste
+disk-test-raw
+disk-test-sector-read
+
+# --- Logs e resultados de teste -------------------------------------------
+resultados-t3/
+*.log
+sessao-t3.log
+
+# --- Diversos ---------------------------------------------------------
+*.swp
+*~
+.DS_Store
